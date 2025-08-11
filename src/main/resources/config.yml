@@ -1,0 +1,21 @@
+# 开发用
+debug: false
+prefix: '&6[汤圆龙核方块] '
+
+# 识别的全局挖矿稿子名，可以用任何物品，不只是稿子
+item-match:
+  - 'contain#&d幸运稿'
+  - 'equals#&f普通稿'
+
+# 龙核方块缓存清除时间，单位分钟
+clear-cache-time: 60
+
+# 是否开启方块名称显示 (需要前置 DecentHolograms)
+enable-block-name-display: true
+
+############################
+
+#
+#
+
+############################

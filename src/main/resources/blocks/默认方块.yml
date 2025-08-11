@@ -1,0 +1,41 @@
+基础矿物:
+  # 方块名称，自定义
+  block-name: '&c基础矿物'
+  # 匹配龙核方块里的match
+  match: '矿物'
+  # 挖掘该方块需要的物品，可删除就用config里全局的
+  item-match:
+    - 'contain#幸运稿'
+    - 'equals#普通稿'
+  # 挖掘该方块所需的条件，支持papi-permission-notpermission，不要可删除或留空
+  condition:
+    - "papi:{%multiverse_world_name% == 'kuangqu'}<>&c当前不在矿区，无法进行挖掘"
+    - 'permission:{ty.dragon.block}<>&c你没有汤圆龙核方块破坏权限，无法进行挖掘'
+    - 'notpermission:{ty.ban.dragon.block}<>&c你被封禁了龙核方块破坏权限，无法进行挖掘'
+  # 本次挖掘的标签值，可以在下面使用，暂时只支持random随机值和probability概率，还有expression表达式这三种计算方法
+  # 本质上probability和expression，都是表达式，但是不一样的是，probability会使下面所有使用该标签值的值，都会计算成统一结果
+  # 而 expression表达式用作概率的话每次都会重新计算一次概率
+  value-set:
+    根茎掉落数量: 'random:1-%player_level%'
+    根茎掉落概率: 'probability:0.1 + %player_health%'
+    药剂掉落数量: 'random:1-5'
+    药剂掉落概率: 'probability:0.5'
+    经验掉落数量: 'expression:10 * 1.5'
+  # 挖掉后掉落物品，不需要可删除，对接物品库：MM
+  drops:
+    # 格式: mm#物品名#数量#概率
+    - 'mm#丛林核心#1#1'
+    # 可以用上面的value
+    - 'mm#缠藤根茎#{根茎掉落数量}#{根茎掉落概率}'
+    - 'mm#初级生命药剂#{药剂掉落数量}#{药剂掉落概率}'
+  # 挖掘后掉落经验，会四舍五入，可以用上面的value，不要可以删除
+  exp: '{经验掉落数量}'
+  # 挖掉后的执行，不需要可删除
+  actions:
+    - 'command:[console] tell %player_name% Hello,you successfully！'
+    # 这里面也可以用上面的数量和概率，格式要对上，你想使用概率的话，那么要放在执行语句的最后，而且要使用波浪符号来代表概率 ~
+    - 'command:[console] mm i give %player_name% 缠藤根茎 {根茎掉落数量} ~{根茎掉落概率}'
+    - 'message:&a你挖掉一个龙块啊，%player_name%'
+    - 'title:&c我勒个豆，玩家%player_name%<subTitle>&d居然挖掉了一个龙块！#10@50@10'
+    - 'action-bar:&d你挖掉一个龙块啊，%player_name%'
+    - 'bc:&e%player_name% 居然挖出了根茎！ ~{根茎掉落概率}'

@@ -1,0 +1,8 @@
+block1:
+  # 对应的方块Id
+  blockId: '普通方块'
+  cooldown: 3 # 3秒刷新，也就是如果这个方块被破坏掉了就3秒重新生成一个
+  x: 1
+  y: 1
+  z: 1
+  world: 'world'

@@ -1,0 +1,15 @@
+name: TyGenerateDragonBlock
+version: '${project.version}'
+main: com.totoro.tygeneratedragonblock.TyGenerateDragonBlock
+load: STARTUP
+depend:
+  - DragonCore
+softdepend:
+  - DecentHolograms
+  - MythicMobs
+  - PlaceholderAPI
+authors: [TangYuan]
+description: ...
+commands:
+  TyGenerateDragonBlock:
+    aliases: [ tgdb ]
